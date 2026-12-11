@@ -1,4 +1,6 @@
 import styles from "./MyProjects.module.css";
+import AddProjectModel from "../components/AddProjectModel";
+import { useState } from "react";
 
 const projects = [
   {
@@ -117,8 +119,15 @@ const stats = [
 ];
 
 function MyProjects() {
+
+  const [isModelOpen, setIsModelOpen] =useState(false);
+
   return (
     <div className={styles.page}>
+      {isModelOpen && <AddProjectModel
+      isModelOpen={isModelOpen}
+      setIsModelOpen={setIsModelOpen}/>}
+
       <div className={styles.container}>
 
         {/* Page Header */}
@@ -132,7 +141,8 @@ function MyProjects() {
             </p>
           </div>
 
-          <button className={styles.uploadBtn}>
+          <button className={styles.uploadBtn}
+          onClick ={() => setIsModelOpen(true)}>
             <span>+</span> Upload New Project
           </button>
         </div>
